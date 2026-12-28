@@ -85,5 +85,10 @@ article:hover,.lift:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba
 .vgl h4{margin:0;font-size:18px;line-height:1.5;font-weight:700}.vgl p{margin:0;line-height:1.55}.vgl span{display:block;font-size:14px;line-height:1.4;margin-bottom:2px}.vgl .mt{font-weight:600}.vgl .mt span{font-weight:600}
 @media (max-width:760px){.vgl{grid-template-columns:minmax(0,1fr);gap:10px}}
 
-/* Handy: Kopfzeile scrollt mit dem Inhalt mit, damit sie auf iOS nie Text überdeckt */
-@media (max-width:760px){.top{position:relative}.top .bar{display:none}html{scroll-padding-top:16px}}
+/* Handy: Kopfzeile fest oben (fixed), der Platz darunter ist fix reserviert.
+   Bewusst ohne sticky, transform und will-change: das liess auf iOS Text unter der Kopfzeile verschwinden. */
+@media (max-width:760px){
+.js .top{position:fixed;left:0;right:0;top:0;height:65px;box-sizing:border-box}
+.js body{padding-top:65px}
+html{scroll-padding-top:81px}
+}

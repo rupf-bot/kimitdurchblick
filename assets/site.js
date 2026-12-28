@@ -26,7 +26,7 @@ function draw(){if(size()){x.clearRect(0,0,W,H);pts.forEach(function(p,i){if(!st
 draw();
 })();
 (function(){var b=document.querySelector('.menu'),n=document.getElementById('hauptnav');
-function set(o){if(o)scrollTo(0,0);b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Schliessen':'Menü';n.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''}
+function set(o){b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Schliessen':'Menü';n.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''}
 b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
 n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});
